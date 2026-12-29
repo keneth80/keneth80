@@ -13,7 +13,7 @@ TypeScript로 차트 엔진 **KChart**를 만들고, 이를 **Grafana 패널**�
 
 ![2쪽 · Playground 운영 대시보드와 지구본에서 세계지도로 전환하는 예제](https://raw.githubusercontent.com/keneth80/keneth80/main/portfolio/page-2.png)
 
-![3쪽 · Grafana 패널 아키텍처와 자동 갱신 및 호환성 검증](https://raw.githubusercontent.com/keneth80/keneth80/main/portfolio/page-3.png)
+![3쪽 · Grafana SDK 13.1.3 기반 패널 아키텍처와 하위 호환성 검증](https://raw.githubusercontent.com/keneth80/keneth80/main/portfolio/page-3.png)
 
 ![4쪽 · Grafana 대시보드의 범례 요약과 공유 툴팁 실행 화면](https://raw.githubusercontent.com/keneth80/keneth80/main/portfolio/page-4.png)
 
@@ -31,6 +31,10 @@ TypeScript로 차트 엔진 **KChart**를 만들고, 이를 **Grafana 패널**�
 
 ## [KChart Panel for Grafana](https://github.com/keneth80/k-chart-grafana-panel) · 모니터링 대시보드
 
+[Grafana SDK 13.1.3](https://github.com/keneth80/k-chart-grafana-panel/blob/v1.1.3/package-lock.json)으로 개발한 KChart Panel v1.1.3은 **Grafana 12.3.0 이상**을 지원합니다.
+
+- **하위 호환성** · [v1.1.3 릴리즈 검증](https://github.com/keneth80/k-chart-grafana-panel/actions/runs/48954659615)에서 Grafana 12.3.0에 플러그인을 설치하고 패널이 정상적으로 그려지는지 확인했습니다. Grafana 13.1.1에서는 편집·상호작용·오류 복구·데이터 링크를 포함한 전체 E2E 테스트를 통과했습니다.
+- **회귀 테스트** · 릴리즈와 별도로 [Grafana 6개 환경의 CI](https://github.com/keneth80/k-chart-grafana-panel/actions/runs/52039228097)에서 Playwright E2E 테스트를 통과했습니다. 검증 대상은 12.3.11, 12.4.18, 13.1.13, 13.3.4, 13.4.1과 nightly입니다.
 - **지표 비교** · 여러 쿼리의 결과를 같은 시각끼리 묶습니다. 시계열 선 차트의 범례에 표시하는 최근 유효값·최댓값·평균은 다운샘플링 전 원본에서 계산합니다.
 - **상태 유지와 복구** · 자동 새로고침 때 사용자가 숨긴 시리즈를 유지합니다. 선·산점도 차트에서 WebGL 컨텍스트가 손실되면 Canvas로 전환합니다.
 
