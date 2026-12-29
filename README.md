@@ -4,9 +4,26 @@
 
 TypeScript로 차트 엔진 **KChart**를 만들고, 이를 **Grafana 패널**로 확장해 운영 대시보드에서 사용할 수 있도록 공개했습니다.
 
+**[KChart · Grafana 기술 포트폴리오 보기 (PDF, 4쪽)](https://github.com/keneth80/keneth80/blob/main/portfolio/Kenneth-Kang-KChart.pdf)** · [PDF 다운로드](https://raw.githubusercontent.com/keneth80/keneth80/main/portfolio/Kenneth-Kang-KChart.pdf)
+
+<details>
+<summary>프로필에서 4쪽 모두 펼쳐 보기 · 아키텍처, 직접 구현한 기능, 검증 결과와 실행 화면</summary>
+
+![1쪽 · KChart 렌더링 구조와 100만 점 시계열의 극값 보존 검증](https://raw.githubusercontent.com/keneth80/keneth80/main/portfolio/page-1.png)
+
+![2쪽 · Playground 운영 대시보드와 지구본에서 세계지도로 전환하는 예제](https://raw.githubusercontent.com/keneth80/keneth80/main/portfolio/page-2.png)
+
+![3쪽 · Grafana 패널 아키텍처와 자동 갱신 및 호환성 검증](https://raw.githubusercontent.com/keneth80/keneth80/main/portfolio/page-3.png)
+
+![4쪽 · Grafana 대시보드의 범례 요약과 공유 툴팁 실행 화면](https://raw.githubusercontent.com/keneth80/keneth80/main/portfolio/page-4.png)
+
+</details>
+
 [차트 직접 실행하기](https://k-chart-playground.vercel.app/) · [Grafana 공식 카탈로그](https://grafana.com/grafana/plugins/keneth80-kchart-panel/) · [npm 패키지](https://www.npmjs.com/package/@keneth80/k-chart)
 
 ## [KChart](https://github.com/keneth80/k-chart) · 대용량 데이터 시각화
+
+[![KChart Playground의 운영 대시보드에서 WebGL 사용률 선, Canvas 기준선, SVG 장애 마커를 한 시간축에 표시한 모습](https://raw.githubusercontent.com/keneth80/keneth80/main/portfolio/playground.png)](https://k-chart-playground.vercel.app/)
 
 - **렌더링 설계** · SVG, Canvas, WebGL이 같은 축과 좌표계를 공유합니다. 한 차트 안에서도 데이터 밀도와 상호작용 방식에 따라 시리즈별로 렌더러를 선택할 수 있습니다.
 - **실시간 성능** · 짧은 급등도 보이도록 픽셀 열마다 최솟값과 최댓값을 남기는 다운샘플링을 구현했습니다. 선 차트의 OffscreenCanvas 워커가 입력 속도를 따라가지 못할 때는 대기열에 최신 프레임 한 장만 남깁니다.
@@ -20,6 +37,8 @@ TypeScript로 차트 엔진 **KChart**를 만들고, 이를 **Grafana 패널**�
 ### 응답 시간이 급등한 순간, 요청 수도 늘었을까?
 
 두 그래프를 오가며 시간을 맞출 필요 없이, Grafana의 기본 시계열 패널에 마우스를 올리면 KChart도 같은 시각을 가리킵니다. 공유 툴팁을 켜면 그 시각에 가장 가까운 관측값까지 표시합니다.
+
+![Grafana 테스트 데이터로 공유 툴팁을 실행한 화면. 06:00에 왼쪽 기본 패널은 50건, 오른쪽 KChart는 75건을 표시합니다.](https://raw.githubusercontent.com/keneth80/keneth80/main/portfolio/shared-tooltip.png)
 
 이를 위해 KChart에는 X축 값으로 툴팁을 여는 `showTooltipAtX()`를 추가하고, Grafana 이벤트는 패널에서만 처리하도록 설계했습니다. 덕분에 다른 서비스에서도 같은 API로 차트 간 툴팁을 동기화할 수 있습니다.
 
